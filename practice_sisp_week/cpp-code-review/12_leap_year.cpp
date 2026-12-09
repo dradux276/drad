@@ -1,16 +1,25 @@
-// Задача: Високосный год
-// Практика code review (2 курс)
-// На что смотреть: сложное условие в одну строку; нет пояснения правила
-// Файл: 12_leap_year.cpp
-
+// Задача: Високосный год (исправленная версия)
 #include <iostream>
 using namespace std;
 
+// Год високосный, если делится на 4. Исключение:
+// годы, кратные 100, високосные, только если
+// делятся на 400. 2000 и 2024 високосные,
+// 1900 и 2023 нет.
+bool isLeapYear(int year) {
+    bool by4 = year % 4 == 0;
+    bool by100 = year % 100 == 0;
+    bool by400 = year % 400 == 0;
+    return by400 || (by4 && !by100);
+}
+
 int main() {
-    int y;
-    cin >> y;
-    if ((y % 400 == 0) || (y % 4 == 0 && y % 100 != 0)) cout << "yes";
-    else cout << "no";
+    int year;
+    if (!(cin >> year) || year <= 0) {
+        cerr << "Год должен быть больше 0" << endl;
+        return 1;
+    }
+    cout << (isLeapYear(year) ? "yes" : "no");
     cout << endl;
     return 0;
 }

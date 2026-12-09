@@ -1,17 +1,18 @@
-// Задача: Таблица умножения
-// Практика code review (2 курс)
-// На что смотреть: магическое 10; вложенные циклы без пояснений; вывод в одну кучу
-// Файл: 07_mult_table.cpp
-
+// Задача: Таблица умножения (исправленная версия)
 #include <iostream>
+#include <iomanip>
 using namespace std;
 
+const int SIZE = 10;
+const int CELL_WIDTH = 4;  // "100" и пробел
+
 int main() {
-    for (int i = 1; i <= 10; i++) {
-        for (int j = 1; j <= 10; j++) {
-            cout << i * j << " ";
+    // В ячейке: номер строки * номер столбца.
+    for (int row = 1; row <= SIZE; row++) {
+        for (int col = 1; col <= SIZE; col++) {
+            cout << setw(CELL_WIDTH) << row * col;
         }
-        cout << endl;
+        cout << '\n';
     }
     return 0;
 }

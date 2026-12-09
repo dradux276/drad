@@ -1,22 +1,46 @@
-// Задача: Меню калькулятора
-// Практика code review (2 курс)
-// На что смотреть: длинный switch без default-логики; повтор вывода; плохие имена
-// Файл: 09_menu_calc.cpp
-
+// Задача: Меню калькулятора (исправленная версия)
 #include <iostream>
 using namespace std;
 
-int main() {
-    int op;
-    double a, b;
-    cin >> op >> a >> b;
-    if (op == 1) cout << a + b << endl;
-    if (op == 2) cout << a - b << endl;
-    if (op == 3) cout << a * b << endl;
-    if (op == 4) {
-        if (b != 0) cout << a / b << endl;
-        else cout << "err" << endl;
+enum Operation {
+    ADD = 1, SUBTRACT = 2, MULTIPLY = 3, DIVIDE = 4
+};
+
+// false: операцию выполнить нельзя.
+bool calculate(int operation, double left,
+               double right, double& result) {
+    switch (operation) {
+        case ADD:
+            result = left + right;
+            return true;
+        case SUBTRACT:
+            result = left - right;
+            return true;
+        case MULTIPLY:
+            result = left * right;
+            return true;
+        case DIVIDE:
+            if (right == 0) return false;
+            result = left / right;
+            return true;
+        default:
+            return false;
     }
-    if (op < 1 || op > 4) cout << "err" << endl;
+}
+
+int main() {
+    int operation;
+    double left, right;
+    if (!(cin >> operation >> left >> right)) {
+        cout << "err" << endl;
+        return 1;
+    }
+
+    double result;
+    if (calculate(operation, left, right, result)) {
+        cout << result << endl;
+    } else {
+        cout << "err" << endl;
+    }
     return 0;
 }

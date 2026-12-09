@@ -1,27 +1,28 @@
-// Задача: Подсчёт чётных и нечётных
-// Практика code review (2 курс)
-// На что смотреть: непонятные счётчики; цикл с лишней переменной
-// Файл: 04_even_odd_count.cpp
-
+// Задача: Подсчёт чётных и нечётных (исправленная версия)
 #include <iostream>
 using namespace std;
 
 int main() {
-    int n;
-    cin >> n;
-    int c1 = 0;
-    int c2 = 0;
-    int k = 0;
-    while (k < n) {
-        int t;
-        cin >> t;
-        if (t % 2 == 0) {
-            c1 = c1 + 1;
-        } else {
-            c2 = c2 + 1;
-        }
-        k = k + 1;
+    int count;
+    if (!(cin >> count) || count < 0) {
+        cerr << "Ошибка ввода" << endl;
+        return 1;
     }
-    cout << c1 << " " << c2 << endl;
+
+    int evenCount = 0;
+    int oddCount = 0;
+    for (int i = 0; i < count; i++) {
+        int value;
+        if (!(cin >> value)) {
+            cerr << "Ошибка ввода" << endl;
+            return 1;
+        }
+        if (value % 2 == 0) {
+            evenCount++;
+        } else {
+            oddCount++;
+        }
+    }
+    cout << evenCount << " " << oddCount << endl;
     return 0;
 }

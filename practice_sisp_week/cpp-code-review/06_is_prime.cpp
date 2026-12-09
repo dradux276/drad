@@ -1,29 +1,23 @@
-// Задача: Проверка простого числа
-// Практика code review (2 курс)
-// На что смотреть: глубокая вложенность; флаг flag; неочевидная логика
-// Файл: 06_is_prime.cpp
-
+// Задача: Проверка простого числа (исправленная версия)
 #include <iostream>
 using namespace std;
 
+bool isPrime(int n) {
+    if (n < 2) return false;
+    if (n % 2 == 0) return n == 2;
+    // Нечётные делители проверяем до корня из n.
+    for (int d = 3; d <= n / d; d += 2) {
+        if (n % d == 0) return false;
+    }
+    return true;
+}
+
 int main() {
     int n;
-    cin >> n;
-    int flag = 1;
-    if (n > 1) {
-        for (int i = 2; i < n; i++) {
-            if (n % i == 0) {
-                flag = 0;
-                break;
-            }
-        }
-        if (flag == 1) {
-            cout << "prime" << endl;
-        } else {
-            cout << "not" << endl;
-        }
-    } else {
-        cout << "not" << endl;
+    if (!(cin >> n)) {
+        cerr << "Ошибка ввода" << endl;
+        return 1;
     }
+    cout << (isPrime(n) ? "prime" : "not") << endl;
     return 0;
 }
