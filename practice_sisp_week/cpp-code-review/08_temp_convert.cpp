@@ -1,15 +1,25 @@
-// Задача: Перевод температуры
-// Практика code review (2 курс)
-// На что смотреть: магические 32 и 1.8; имена t1/t2; смешение float/double
-// Файл: 08_temp_convert.cpp
-
+// Задача: Перевод температуры из Фаренгейта в Цельсий (исправленная версия)
 #include <iostream>
 using namespace std;
 
+const double FREEZE_F = 32.0;
+const double F_PER_C = 1.8;  // 9/5
+const double ABSOLUTE_ZERO_F = -459.67;
+
+double fahrenheitToCelsius(double fahrenheit) {
+    return (fahrenheit - FREEZE_F) / F_PER_C;
+}
+
 int main() {
-    float t1;
-    cin >> t1;
-    double t2 = (t1 - 32) / 1.8;
-    cout << t2 << endl;
+    double fahrenheit;
+    if (!(cin >> fahrenheit)) {
+        cerr << "Ошибка ввода" << endl;
+        return 1;
+    }
+    if (fahrenheit < ABSOLUTE_ZERO_F) {
+        cerr << "Ниже абсолютного нуля" << endl;
+        return 1;
+    }
+    cout << fahrenheitToCelsius(fahrenheit) << endl;
     return 0;
 }
