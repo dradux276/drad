@@ -1,18 +1,20 @@
-// Задача: Среднее арифметическое массива
-// Практика code review (2 курс)
-// На что смотреть: фиксированный размер 5 без константы; int-сумма и деление
-// Файл: 11_array_avg.cpp
-
+// Задача: Среднее арифметическое массива (исправленная версия)
 #include <iostream>
 using namespace std;
 
+const int ARRAY_SIZE = 5;
+
 int main() {
-    int a[5];
-    int s = 0;
-    for (int i = 0; i < 5; i++) {
-        cin >> a[i];
-        s = s + a[i];
+    int values[ARRAY_SIZE];
+    long long sum = 0;
+    for (int i = 0; i < ARRAY_SIZE; i++) {
+        if (!(cin >> values[i])) {
+            cerr << "Ошибка ввода" << endl;
+            return 1;
+        }
+        sum += values[i];
     }
-    cout << s / 5 << endl;
+    double average = (double)sum / ARRAY_SIZE;
+    cout << average << endl;
     return 0;
 }
