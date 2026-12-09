@@ -1,15 +1,23 @@
-// Задача: Сумма цифр числа
-// Практика code review (2 курс)
-// На что смотреть: мутация n; однобуквенные имена; while без структуры
-// Файл: 13_sum_digits.cpp
-
+// Задача: Сумма цифр числа (исправленная версия)
 #include <iostream>
 using namespace std;
 
+int sumOfDigits(long long number) {
+    if (number < 0) number = -number;
+    int sum = 0;
+    while (number > 0) {
+        sum += number % 10;
+        number /= 10;
+    }
+    return sum;
+}
+
 int main() {
-int n,s=0; cin>>n;
-if(n<0)n=-n;
-while(n){s+=n%10;n/=10;}
-cout<<s<<endl;
-return 0;
+    int number;
+    if (!(cin >> number)) {
+        cerr << "Ошибка ввода" << endl;
+        return 1;
+    }
+    cout << sumOfDigits(number) << endl;
+    return 0;
 }

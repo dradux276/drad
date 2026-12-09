@@ -1,23 +1,28 @@
-// Задача: Число-палиндром
-// Практика code review (2 курс)
-// На что смотреть: дублирование логики разворота; неочевидные имена
-// Файл: 15_palindrome_num.cpp
-
+// Задача: Число-палиндром (исправленная версия)
 #include <iostream>
 using namespace std;
 
-int main() {
-    int n;
-    cin >> n;
-    int x = n;
-    if (x < 0) x = -x;
-    int r = 0;
-    int t = x;
-    while (t > 0) {
-        r = r * 10 + t % 10;
-        t = t / 10;
+long long reverseDigits(long long number) {
+    long long reversed = 0;
+    while (number > 0) {
+        reversed = reversed * 10 + number % 10;
+        number /= 10;
     }
-    if (r == x) cout << "yes" << endl;
-    else cout << "no" << endl;
+    return reversed;
+}
+
+bool isPalindrome(long long number) {
+    if (number < 0) number = -number;
+    return reverseDigits(number) == number;
+}
+
+int main() {
+    int number;
+    if (!(cin >> number)) {
+        cerr << "Ошибка ввода" << endl;
+        return 1;
+    }
+    cout << (isPalindrome(number) ? "yes" : "no");
+    cout << endl;
     return 0;
 }

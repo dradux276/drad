@@ -1,22 +1,28 @@
-// Задача: N-е число Фибоначчи
-// Практика code review (2 курс)
-// На что смотреть: плохо читаемые a/b/c; особые случаи размазаны
-// Файл: 14_fibonacci_n.cpp
-
+// Задача: N-е число Фибоначчи (исправленная версия)
+// Нумерация с 1: F(1) = 0, F(2) = 1, F(3) = 1.
 #include <iostream>
 using namespace std;
 
+// F(94) ещё помещается в unsigned long long.
+const int MAX_N = 94;
+
+unsigned long long fibonacci(int n) {
+    unsigned long long current = 0;  // F(1)
+    unsigned long long next = 1;     // F(2)
+    for (int i = 1; i < n; i++) {
+        unsigned long long sum = current + next;
+        current = next;
+        next = sum;
+    }
+    return current;
+}
+
 int main() {
     int n;
-    cin >> n;
-    if (n == 1) { cout << 0 << endl; return 0; }
-    if (n == 2) { cout << 1 << endl; return 0; }
-    int a = 0, b = 1, c = 0;
-    for (int i = 3; i <= n; i++) {
-        c = a + b;
-        a = b;
-        b = c;
+    if (!(cin >> n) || n < 1 || n > MAX_N) {
+        cerr << "Нужно n от 1 до " << MAX_N << endl;
+        return 1;
     }
-    cout << c << endl;
+    cout << fibonacci(n) << endl;
     return 0;
 }
